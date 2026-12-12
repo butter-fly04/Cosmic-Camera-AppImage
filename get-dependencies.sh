@@ -47,7 +47,9 @@ pacman -Syu --noconfirm \
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
-get-debloated-pkgs --add-common --prefer-nano
+# Do not debloat llvm-libs: rustc links against the full LLVM and dies with
+# "undefined symbol: LLVMInitialize...TargetInfo" otherwise.
+get-debloated-pkgs --add-common --prefer-nano ! llvm-libs
 
 # Arch ships libcamera 0.7.2, but Camera 1.12.0 requires the 0.8.0 crates,
 # so build libcamera 0.8.0 from source with the same options as upstream CI.
